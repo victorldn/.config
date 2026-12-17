@@ -1,0 +1,41 @@
+/* Map each Space to its logo. Replace both copies of each placeholder. */
+toolbarbutton[zen-workspace-id="{3ec9351f-7ee5-4d80-8d47-19a79c2913b1}"],
+zen-workspace[id="{3ec9351f-7ee5-4d80-8d47-19a79c2913b1}"] {
+  --custom-space-icon: url("icons/teamcity.svg");
+}
+
+toolbarbutton[zen-workspace-id="{834c62bd-4f20-49f9-be21-ad2cd49bd1cb}"],
+zen-workspace[id="{834c62bd-4f20-49f9-be21-ad2cd49bd1cb}"] {
+    --custom-space-icon: url("icons/chatgpt.svg");
+      --custom-space-icon-filter: invert(1);
+}
+
+toolbarbutton[zen-workspace-id="{8a60fc4a-1be4-4f65-950a-9cedd1105f0b}"],
+zen-workspace[id="{8a60fc4a-1be4-4f65-950a-9cedd1105f0b}"] {
+  --custom-space-icon: url("icons/confluence.svg");
+}
+
+toolbarbutton[zen-workspace-id="{e043c059-07bb-431e-b3f8-7408349bec91}"],
+zen-workspace[id="{e043c059-07bb-431e-b3f8-7408349bec91}"] {
+  --custom-space-icon: url("icons/reviewboard.svg");
+}
+
+/* Draw the SVG in the slot occupied by the emoji. */
+toolbarbutton:is(
+  [zen-workspace-id="{3ec9351f-7ee5-4d80-8d47-19a79c2913b1}"],
+  [zen-workspace-id="{834c62bd-4f20-49f9-be21-ad2cd49bd1cb}"],
+  [zen-workspace-id="{8a60fc4a-1be4-4f65-950a-9cedd1105f0b}"],
+  [zen-workspace-id="{e043c059-07bb-431e-b3f8-7408349bec91}"]
+) > label.zen-workspace-icon,
+zen-workspace:is(
+  [id="{3ec9351f-7ee5-4d80-8d47-19a79c2913b1}"],
+  [id="{834c62bd-4f20-49f9-be21-ad2cd49bd1cb}"],
+  [id="{8a60fc4a-1be4-4f65-950a-9cedd1105f0b}"],
+  [id="{e043c059-07bb-431e-b3f8-7408349bec91}"]
+) .zen-current-workspace-indicator-icon {
+  color: transparent !important;
+  background: var(--custom-space-icon) center / contain no-repeat !important;
+  width: 16px !important;
+  height: 16px !important;
+  filter: var(--custom-space-icon-filter, none);
+}
